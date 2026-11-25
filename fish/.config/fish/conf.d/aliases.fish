@@ -36,20 +36,13 @@ alias userctl="systemctl --user"
 
 alias brownnoise="sox -q -c 2 -r 32000 -n -d -D synth 12:00:00 brownnoise vol 0.5 tremolo 0.0625 50 fade t 3"
 
-# alias gemini-cli="npx https://github.com/google-gemini/gemini-cli"
-
-if test "$TERM" = xterm-kitty
-    # alias ssh="TERM=xterm-256color ssh"
-    alias ssh="kitty +kitten ssh"
-end
+alias worldtime='curl -sS -H "x-rapidapi-host: world-time-api3.p.rapidapi.com" -H "x-rapidapi-key: $WORLDTIME_API_KEY" https://world-time-api3.p.rapidapi.com/ip | jq -r .datetime'
 
 # Path of the dotfiles repo, found through the stowed nvim lockfile symlink
 function __dotfiles_repo
     set -l lockfile (path resolve ~/.config/nvim/lazy-lock.json)
     git -C (path dirname $lockfile) rev-parse --show-toplevel
 end
-
-alias worldtime='curl -sS -H "x-rapidapi-host: world-time-api3.p.rapidapi.com" -H "x-rapidapi-key: $WORLDTIME_API_KEY" https://world-time-api3.p.rapidapi.com/ip | jq -r .datetime'
 
 # Pull dotfiles and restore nvim plugins and mason packages to their lockfile versions.
 # Use on secondary machines; plugin updates happen on the main machine only.
