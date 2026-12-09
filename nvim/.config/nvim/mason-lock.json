@@ -11,7 +11,7 @@
   "goimports": "v0.53.0",
   "golangci-lint": "v2.15.0",
   "gopls": "v0.24.0",
-  "hadolint": "v2.15.1",
+  "hadolint": "v2.16.1",
   "helm-ls": "v0.5.5",
   "js-debug-adapter": "v1.140.1",
   "json-lsp": "4.10.0",
@@ -27,7 +27,7 @@
   "php-debug-adapter": "v1.40.2",
   "phpactor": "2026.11.22.0",
   "phpcs": "4.0.4",
-  "prettier": "3.10.1",
+  "prettier": "3.10.2",
   "pyright": "1.1.414",
   "ruff": "0.17.6",
   "shellcheck": "v0.11.0",
@@ -43,7 +43,7 @@
   "tree-sitter-cli": "v0.27.2",
   "trivy": "v0.77.0",
   "vtsls": "0.3.0",
-  "vue-language-server": "3.3.14",
+  "vue-language-server": "3.4.0",
   "yaml-language-server": "2.0.0",
   "zls": "0.17.0"
 }
