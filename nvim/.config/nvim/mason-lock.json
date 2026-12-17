@@ -27,7 +27,7 @@
   "php-debug-adapter": "v1.40.2",
   "phpactor": "2026.11.22.0",
   "phpcs": "4.0.4",
-  "prettier": "3.10.2",
+  "prettier": "3.10.3",
   "pyright": "1.1.414",
   "ruff": "0.17.7",
   "shellcheck": "v0.11.0",
@@ -45,5 +45,5 @@
   "vtsls": "0.3.0",
   "vue-language-server": "3.4.1",
   "yaml-language-server": "2.0.0",
-  "zls": "0.17.0"
+  "zls": "0.17.1"
 }
