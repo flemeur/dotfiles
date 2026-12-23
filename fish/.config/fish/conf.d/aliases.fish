@@ -44,6 +44,13 @@ function __dotfiles_repo
     git -C (path dirname $lockfile) rev-parse --show-toplevel
 end
 
+# Rebuild treesitter parsers whose revision no longer matches the installed nvim-treesitter.
+# Lazy's build hook runs :TSUpdate asynchronously, so a headless +qa quits before it compiles;
+# this waits for it instead. Stale parsers break the newer queries ("Impossible pattern").
+function __nvim_ts_update
+    nvim --headless "+lua require('nvim-treesitter').update():wait(10 * 60 * 1000)" +qa
+end
+
 # Pull dotfiles and restore nvim plugins and mason packages to their lockfile versions.
 # Use on secondary machines; plugin updates happen on the main machine only.
 function dotsync --description 'Pull dotfiles and restore nvim plugins and mason packages'
@@ -52,6 +59,7 @@ function dotsync --description 'Pull dotfiles and restore nvim plugins and mason
 
     git -C $repo pull --ff-only
     and nvim --headless "+Lazy! restore" +qa
+    and __nvim_ts_update
     and nvim --headless "+MasonLockRestore" +qa
 end
 
@@ -62,6 +70,7 @@ function dotupdate --description 'Update nvim plugins and mason packages'
     or return
 
     nvim --headless "+Lazy! sync" +qa
+    and __nvim_ts_update
     and nvim --headless "+MasonLockUpdate" +qa
     and git -C $repo diff --stat -- nvim/.config/nvim/lazy-lock.json nvim/.config/nvim/mason-lock.json
 end
